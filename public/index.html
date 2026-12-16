@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Maya — Christmas Premium & Plus Giveaway</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #0f1110;
+      --accent: #2EF29D;
+      --accent-dark: #1bb572;
+      --gold: #FFD700;
+      --text: #FFFFFF;
+      --muted: #A3B1AB;
+      --border: rgba(46, 242, 157, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Subtle Falling Snow */
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 140px 170px, rgba(46,242,157,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 290px 80px, rgba(255,255,255,0.4), transparent);
+      background-size: 350px 350px;
+      animation: snowFall 14s linear infinite;
+    }
+    @keyframes snowFall { from { background-position: 0 0; } to { background-position: 0 350px; } }
+
+    .container { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 34px; width: auto; object-fit: contain; }
+    .xmas-pill {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px;
+      background: rgba(46, 242, 157, 0.08);
+    }
+
+    /* Hero Video */
+    .hero { padding: 26px 0 34px; text-align: center; }
+    .video-frame {
+      width: 100%; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 40px rgba(46, 242, 157, 0.14);
+      background: #000; margin-bottom: 24px;
+    }
+    .video-frame video { width: 100%; display: block; max-height: 440px; object-fit: cover; }
+
+    h1 { font-size: clamp(28px, 6vw, 46px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 auto 22px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #050505; font-size: 17px; font-weight: 800;
+      padding: 15px 28px; border-radius: 14px; border: none; cursor: pointer;
+      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 24px rgba(46, 242, 157, 0.35);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    /* Maya Plus Christmas Giveaway */
+    .giveaway {
+      margin: 28px 0 40px;
+      padding: 32px 20px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top right, rgba(46, 242, 157, 0.16), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.12), transparent 55%),
+                  #0b0d0c;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 50px rgba(46, 242, 157, 0.15);
+      text-align: center;
+    }
+    .giveaway-tag {
+      display: inline-block; background: linear-gradient(90deg, #2EF29D, #FFD700);
+      color: #050505; font-weight: 900; font-size: 13px; letter-spacing: 0.8px;
+      padding: 6px 14px; border-radius: 99px; margin-bottom: 14px; text-transform: uppercase;
+    }
+    .giveaway h2 { font-size: clamp(26px, 5.5vw, 38px); font-weight: 800; margin-bottom: 10px; }
+    .giveaway .sub { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto 24px; }
+
+    /* Countdown */
+    .countdown-wrap { margin-bottom: 26px; }
+    .countdown-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 0 auto; }
+    .time-box {
+      background: #050505; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 6px;
+    }
+    .time-box .num { font-size: clamp(24px, 6vw, 34px); font-weight: 900; color: var(--accent); line-height: 1; }
+    .time-box .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
+
+    .prizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .prize-card {
+      background: rgba(5, 5, 5, 0.85); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 20px; text-align: left;
+    }
+    .prize-card h3 { font-size: 20px; color: var(--gold); margin-bottom: 6px; }
+    .prize-card p { font-size: 15px; color: #DCE5E0; }
+
+    /* Slideshow */
+    .slideshow-section { margin: 40px 0; }
+    .section-title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 18px; }
+    .slideshow {
+      position: relative; width: 100%; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12); background: #0c0c0c; aspect-ratio: 16 / 10;
+    }
+    .slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0; transition: opacity 0.8s ease;
+    }
+    .slide.active { opacity: 1; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; }
+    .dot.active { background: var(--accent); width: 26px; border-radius: 99px; transition: all 0.25s; }
+
+    /* Help Banner */
+    .help-banner {
+      margin: 40px 0 90px;
+      padding: 30px 22px;
+      border-radius: 22px;
+      background: #0d120f;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .help-banner h2 { font-size: clamp(24px, 5vw, 32px); margin-bottom: 10px; }
+    .help-banner h2 span { color: var(--accent); }
+    .help-banner p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
+
+    /* Floating Chat Button */
+    .chat-fab {
+      position: fixed; right: 18px; bottom: 20px; z-index: 50;
+      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800;
+      padding: 15px 22px; border-radius: 99px; border: none; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(46, 242, 157, 0.45);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .online-dot { width: 10px; height: 10px; border-radius: 50%; background: #050505; }
+
+    /* Live Chat Modal */
+    .chat-modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: #050505;
+      display: none; flex-direction: column;
+    }
+    .chat-modal.open { display: flex; }
+
+    .chat-header {
+      background: #0e1210; padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-agent { display: flex; align-items: center; gap: 10px; }
+    .chat-agent img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); background: #000; }
+    .chat-agent-title { font-size: 17px; font-weight: 800; }
+    .chat-agent-sub { font-size: 13px; color: var(--accent); }
+    .close-btn {
+      background: #1c2220; color: #fff; border: none; width: 38px; height: 38px;
+      border-radius: 50%; font-size: 20px; cursor: pointer;
+    }
+
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .quick-issues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .chip {
+      background: #111815; color: var(--accent); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 99px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .chip:active { background: var(--accent); color: #050505; }
+
+    .msg-row { display: flex; flex-direction: column; max-width: 84%; }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .msg-row.admin { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 12px 15px; border-radius: 16px; font-size: 16px; line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg-row.user .bubble { background: var(--accent); color: #050505; font-weight: 600; border-bottom-right-radius: 4px; }
+    .msg-row.admin .bubble { background: #161b18; color: #fff; border: 1px solid rgba(255,255,255,0.08); border-bottom-left-radius: 4px; }
+
+    .msg-img { max-width: 220px; border-radius: 12px; margin-top: 6px; display: block; border: 1px solid rgba(0,0,0,0.2); }
+    .file-card {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+      padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.25);
+      color: inherit; text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .msg-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .typing-bar { font-size: 14px; color: var(--accent); padding: 0 16px 6px; min-height: 22px; font-style: italic; }
+
+    .chat-footer {
+      padding: 12px; background: #0e1210; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .upload-btn {
+      width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--border);
+      background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: #050505; color: #fff; padding: 0 14px; font-size: 16px; outline: none;
+    }
+    .chat-input:focus { border-color: var(--accent); }
+    .send-btn {
+      height: 46px; padding: 0 18px; border-radius: 12px; border: none;
+      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <header>
+    <div class="brand">
+      <img src="/Mayavids/Maya.png" alt="Maya Logo" />
+    </div>
+    <span class="xmas-pill">Christmas Edition</span>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="video-frame">
+        <video src="/Mayavids/Maya.mp4" autoplay muted loop playsinline controls></video>
+      </div>
+      <h1>Celebrate Smarter with <span>Maya Christmas</span></h1>
+      <p>Fast, secure everyday banking wrapped in a festive holiday experience. Instant transfers, rewards, and 24/7 live support right here.</p>
+      <button class="btn-primary" onclick="openChat()">Chat with Maya Support</button>
+    </section>
+
+    <!-- Maya Plus Christmas Giveaway -->
+    <section class="giveaway">
+      <div class="giveaway-tag">Maya Plus Christmas Giveaway</div>
+      <h2>Win Big Cash & Brand New iPhones</h2>
+      <p class="sub">Upgrade your holidays with Maya Plus. Every eligible transaction gets you closer to our grand Christmas draw—don't miss the deadline!</p>
+
+      <div class="countdown-wrap">
+        <div class="countdown-label">Giveaway Ends In</div>
+        <div class="countdown">
+          <div class="time-box"><div class="num" id="cd-days">06</div><div class="lbl">Days</div></div>
+          <div class="time-box"><div class="num" id="cd-hours">00</div><div class="lbl">Hours</div></div>
+          <div class="time-box"><div class="num" id="cd-mins">00</div><div class="lbl">Mins</div></div>
+          <div class="time-box"><div class="num" id="cd-secs">00</div><div class="lbl">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="prizes">
+        <div class="prize-card">
+          <h3>Grand Cash Pool</h3>
+          <p>Multiple lucky Maya Plus members will walk away with instant Christmas cash prizes straight to their wallet.</p>
+        </div>
+        <div class="prize-card">
+          <h3>Latest iPhone Giveaways</h3>
+          <p>Brand new flagship iPhones wrapped and ready for winners selected live when the countdown hits zero.</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="openChat('I want to join the Maya Plus Christmas Giveaway')">Ask How to Enter</button>
+    </section>
+
+    <!-- Premium Slideshow -->
+    <section class="slideshow-section">
+      <h2 class="section-title">Holiday Highlights</h2>
+      <div class="slideshow" id="slideshow">
+        <img class="slide active" src="/Mayavids/Maya1.png" alt="Maya Highlight 1" />
+        <img class="slide" src="/Mayavids/Maya2.webp" alt="Maya Highlight 2" />
+        <img class="slide" src="/Mayavids/Maya3.png" alt="Maya Highlight 3" />
+        <img class="slide" src="/Mayavids/Maya4.webp" alt="Maya Highlight 4" />
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- Help Banner -->
+    <section class="help-banner">
+      <h2>Need help? <span>We've got you!</span></h2>
+      <p>Solve your account issues in 2 minutes. Message a live Maya agent now—no long waits, no stress.</p>
+      <button class="btn-primary" onclick="openChat()">Chat with a Maya Agent Now</button>
+    </section>
+  </main>
+
+  <!-- Floating Chat Button -->
+  <button class="chat-fab" onclick="openChat()">
+    <span class="online-dot"></span> Live Support
+  </button>
+
+  <!-- Full-Screen Friendly Live Chat -->
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header">
+      <div class="chat-agent">
+        <img src="/Mayavids/Maya.png" alt="Maya Agent" />
+        <div>
+          <div class="chat-agent-title">Maya Live Support</div>
+          <div class="chat-agent-sub">Online • Replies in ~2 mins</div>
+        </div>
+      </div>
+      <button class="close-btn" onclick="closeChat()">×</button>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <div class="msg-row admin">
+        <div class="bubble">Hi! Welcome to Maya Christmas Support. Tap a quick issue below or type your message so we can help you right away.</div>
+        <div class="msg-meta">Now</div>
+      </div>
+
+      <div class="quick-issues" id="quickIssues">
+        <button class="chip" onclick="sendQuick('Can\'t Login')">Can't Login</button>
+        <button class="chip" onclick="sendQuick('Cash-in problem')">Cash-in problem</button>
+        <button class="chip" onclick="sendQuick('Delayed Transaction')">Delayed Transaction</button>
+        <button class="chip" onclick="sendQuick('Forgot PIN / OTP issue')">Forgot PIN / OTP issue</button>
+        <button class="chip" onclick="sendQuick('Account Verification')">Account Verification</button>
+        <button class="chip" onclick="sendQuick('Giveaway Question')">Giveaway Question</button>
+        <button class="chip" onclick="sendQuick('Card / Transfer Issue')">Card / Transfer Issue</button>
+      </div>
+    </div>
+
+    <div class="typing-bar" id="typingBar"></div>
+
+    <div class="chat-footer">
+      <input type="file" id="fileInput" style="display:none" />
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()" title="Upload image or file">+</button>
+      <input type="text" class="chat-input" id="msgInput" placeholder="Type your message..." autocomplete="off" />
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // --- Slideshow ---
+    const slides = document.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('dots');
+    let slideIdx = 0;
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goSlide(i);
+      dotsWrap.appendChild(d);
+    });
+    function goSlide(i) {
+      slides[slideIdx].classList.remove('active');
+      dotsWrap.children[slideIdx].classList.remove('active');
+      slideIdx = i;
+      slides[slideIdx].classList.add('active');
+      dotsWrap.children[slideIdx].classList.add('active');
+    }
+    setInterval(() => goSlide((slideIdx + 1) % slides.length), 3500);
+
+    // --- 6-Day Countdown (persisted per visitor) ---
+    let targetTime = localStorage.getItem('mayaXmasEnd');
+    if (!targetTime) {
+      targetTime = Date.now() + 6 * 24 * 60 * 60 * 1000;
+      localStorage.setItem('mayaXmasEnd', targetTime);
+    } else {
+      targetTime = parseInt(targetTime, 10);
+    }
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- Live Chat (Socket.io) ---
+    const socket = io();
+    let sessionId = localStorage.getItem('mayaSessionId');
+    if (!sessionId) {
+      sessionId = 'user_' + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem('mayaSessionId', sessionId);
+    }
+    socket.emit('join_user', sessionId);
+
+    const chatModal = document.getElementById('chatModal');
+    const chatBody = document.getElementById('chatBody');
+    const msgInput = document.getElementById('msgInput');
+    const typingBar = document.getElementById('typingBar');
+    const fileInput = document.getElementById('fileInput');
+
+    function openChat(prefill) {
+      chatModal.classList.add('open');
+      socket.emit('mark_read', { sessionId, reader: 'user' });
+      if (prefill) sendQuick(prefill);
+      scrollToBottom();
+    }
+    function closeChat() {
+      chatModal.classList.remove('open');
+    }
+    function scrollToBottom() {
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function renderMessage(m) {
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + m.sender;
+      row.dataset.id = m.id;
+
+      let fileHtml = '';
+      if (m.file) {
+        if (m.file.mimeType && m.file.mimeType.startsWith('image/')) {
+          fileHtml = `<img class="msg-img" src="${m.file.url}" alt="${m.file.originalName}" />`;
+        } else {
+          fileHtml = `<a class="file-card" href="${m.file.url}" download="${m.file.originalName}">Download: ${m.file.originalName}</a>`;
+        }
+      }
+
+      const status = m.sender === 'user' ? (m.read ? ' • Read' : ' • Sent') : '';
+      row.innerHTML = `
+        <div class="bubble">${escapeHtml(m.text)}${fileHtml}</div>
+        <div class="msg-meta">${m.time}${status}</div>
+      `;
+      chatBody.appendChild(row);
+      scrollToBottom();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    socket.on('chat_history', (msgs) => {
+      msgs.forEach(renderMessage);
+    });
+
+    socket.on('new_message', ({ message }) => {
+      renderMessage(message);
+      if (message.sender === 'admin' && chatModal.classList.contains('open')) {
+        socket.emit('mark_read', { sessionId, reader: 'user' });
+      }
+    });
+
+    socket.on('messages_read', ({ by }) => {
+      if (by === 'admin') {
+        document.querySelectorAll('.msg-row.user .msg-meta').forEach(el => {
+          el.textContent = el.textContent.replace('• Sent', '• Read');
+        });
+      }
+    });
+
+    socket.on('user_typing', ({ sender, isTyping }) => {
+      if (sender === 'admin') {
+        typingBar.textContent = isTyping ? 'Maya Agent is typing...' : '';
+      }
+    });
+
+    let typingTimer;
+    msgInput.addEventListener('input', () => {
+      socket.emit('typing', { sessionId, sender: 'user', isTyping: true });
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        socket.emit('typing', { sessionId, sender: 'user', isTyping: false });
+      }, 1200);
+    });
+
+    msgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      socket.emit('send_message', { sessionId, sender: 'user', text });
+      msgInput.value = '';
+      socket.emit('typing', { sessionId, sender: 'user', isTyping: false });
+    }
+
+    function sendQuick(text) {
+      socket.emit('send_message', { sessionId, sender: 'user', text });
+    }
+
+    // Direct File Upload
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.url) {
+        socket.emit('send_message', { sessionId, sender: 'user', text: '', file: data });
+      }
+      fileInput.value = '';
+    });
+  </script>
+</body>
+</html>

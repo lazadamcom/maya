@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Maya Admin — Live Support</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0e1110;
+      --accent: #2EF29D;
+      --text: #fff;
+      --muted: #98a6a0;
+      --border: rgba(46, 242, 157, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; }
+
+    header {
+      padding: 14px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { font-size: 18px; color: var(--accent); }
+
+    .layout { flex: 1; display: flex; overflow: hidden; }
+    .sidebar {
+      width: 100%; max-width: 300px; background: #090b0a; border-right: 1px solid var(--border);
+      overflow-y: auto; padding: 10px;
+    }
+    .session-item {
+      padding: 14px; border-radius: 12px; background: #111614; margin-bottom: 8px;
+      cursor: pointer; border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center;
+    }
+    .session-item.active { border-color: var(--accent); background: #141f1a; }
+    .session-name { font-size: 16px; font-weight: 700; }
+    .session-last { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge { background: var(--accent); color: #050505; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+
+    .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); }
+    .chat-top {
+      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+    }
+    .back-btn { display: none; background: #1a211e; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
+
+    .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+    .msg-row.admin { align-self: flex-end; align-items: flex-end; }
+    .msg-row.user { align-self: flex-start; align-items: flex-start; }
+
+    .bubble { padding: 12px 15px; border-radius: 16px; font-size: 16px; line-height: 1.45; word-break: break-word; }
+    .msg-row.admin .bubble { background: var(--accent); color: #050505; font-weight: 600; }
+    .msg-row.user .bubble { background: #171c1a; color: #fff; border: 1px solid rgba(255,255,255,0.08); }
+    .msg-img { max-width: 220px; border-radius: 10px; margin-top: 6px; display: block; }
+    .file-card {
+      display: inline-flex; margin-top: 6px; padding: 9px 12px; border-radius: 8px;
+      background: rgba(0,0,0,0.25); color: inherit; text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .typing { font-size: 14px; color: var(--accent); padding: 0 16px 6px; min-height: 22px; font-style: italic; }
+
+    .footer {
+      padding: 12px; background: var(--panel); border-top: 1px solid var(--border);
+      display: flex; gap: 8px; align-items: center;
+    }
+    .upload-btn {
+      width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--border);
+      background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer;
+    }
+    input[type="text"] {
+      flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: #050505; color: #fff; padding: 0 14px; font-size: 16px; outline: none;
+    }
+    .send-btn {
+      height: 46px; padding: 0 18px; border-radius: 12px; border: none;
+      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar { max-width: 100%; }
+      .chat-area { display: none; }
+      body.chat-open .sidebar { display: none; }
+      body.chat-open .chat-area { display: flex; }
+      body.chat-open .back-btn { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maya Admin Support</h1>
+    <span style="font-size:13px; color:#2EF29D;">● Live</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div style="color:#888; font-size:14px; padding:12px;">Waiting for user messages...</div>
+    </aside>
+
+    <section class="chat-area">
+      <div class="chat-top">
+        <button class="back-btn" onclick="document.body.classList.remove('chat-open')">← Chats</button>
+        <span id="activeTitle">Select a chat</span>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="typing" id="typing"></div>
+      <div class="footer">
+        <input type="file" id="fileInput" style="display:none" />
+        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+</button>
+        <input type="text" id="replyInput" placeholder="Write a reply..." autocomplete="off" />
+        <button class="send-btn" onclick="sendReply()">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    let activeSession = null;
+    const sidebar = document.getElementById('sidebar');
+    const messagesEl = document.getElementById('messages');
+    const typingEl = document.getElementById('typing');
+    const replyInput = document.getElementById('replyInput');
+    const fileInput = document.getElementById('fileInput');
+
+    socket.emit('join_admin');
+
+    socket.on('sessions_list', (list) => {
+      if (!list.length) return;
+      sidebar.innerHTML = '';
+      list.reverse().forEach(s => {
+        const last = s.messages[s.messages.length - 1];
+        const div = document.createElement('div');
+        div.className = 'session-item' + (activeSession === s.id ? ' active' : '');
+        div.onclick = () => openSession(s.id);
+        div.innerHTML = `
+          <div>
+            <div class="session-name">${s.id}</div>
+            <div class="session-last">${last ? (last.text || 'Sent an attachment') : 'New chat'}</div>
+          </div>
+          ${s.unreadForAdmin > 0 ? `<span class="badge">${s.unreadForAdmin}</span>` : ''}
+        `;
+        sidebar.appendChild(div);
+      });
+    });
+
+    function openSession(id) {
+      activeSession = id;
+      document.getElementById('activeTitle').textContent = id;
+      document.body.classList.add('chat-open');
+      messagesEl.innerHTML = '';
+      typingEl.textContent = '';
+      socket.emit('admin_open_session', id);
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function renderMsg(m) {
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + m.sender;
+      let fileHtml = '';
+      if (m.file) {
+        if (m.file.mimeType && m.file.mimeType.startsWith('image/')) {
+          fileHtml = `<img class="msg-img" src="${m.file.url}" alt="${m.file.originalName}" />`;
+        } else {
+          fileHtml = `<a class="file-card" href="${m.file.url}" download="${m.file.originalName}">Download: ${m.file.originalName}</a>`;
+        }
+      }
+      const status = m.sender === 'admin' ? (m.read ? ' • Read' : ' • Sent') : '';
+      row.innerHTML = `
+        <div class="bubble">${escapeHtml(m.text)}${fileHtml}</div>
+        <div class="meta">${m.time}${status}</div>
+      `;
+      messagesEl.appendChild(row);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    socket.on('chat_history', (msgs) => {
+      messagesEl.innerHTML = '';
+      msgs.forEach(renderMsg);
+    });
+
+    socket.on('new_message', ({ sessionId, message }) => {
+      if (sessionId === activeSession) {
+        renderMsg(message);
+        if (message.sender === 'user') {
+          socket.emit('mark_read', { sessionId, reader: 'admin' });
+        }
+      }
+    });
+
+    socket.on('messages_read', ({ by }) => {
+      if (by === 'user') {
+        document.querySelectorAll('.msg-row.admin .meta').forEach(el => {
+          el.textContent = el.textContent.replace('• Sent', '• Read');
+        });
+      }
+    });
+
+    socket.on('admin_user_typing', ({ sessionId, isTyping }) => {
+      if (sessionId === activeSession) {
+        typingEl.textContent = isTyping ? 'User is typing...' : '';
+      }
+    });
+
+    let typingTimer;
+    replyInput.addEventListener('input', () => {
+      if (!activeSession) return;
+      socket.emit('typing', { sessionId: activeSession, sender: 'admin', isTyping: true });
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        socket.emit('typing', { sessionId: activeSession, sender: 'admin', isTyping: false });
+      }, 1200);
+    });
+
+    replyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendReply();
+    });
+
+    function sendReply() {
+      if (!activeSession) return;
+      const text = replyInput.value.trim();
+      if (!text) return;
+      socket.emit('send_message', { sessionId: activeSession, sender: 'admin', text });
+      replyInput.value = '';
+      socket.emit('typing', { sessionId: activeSession, sender: 'admin', isTyping: false });
+    }
+
+    fileInput.addEventListener('change', async () => {
+      if (!activeSession) return;
+      const file = fileInput.files[0];
+      if (!file) return;
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.url) {
+        socket.emit('send_message', { sessionId: activeSession, sender: 'admin', text: '', file: data });
+      }
+      fileInput.value = '';
+    });
+  </script>
+</body>
+</html>

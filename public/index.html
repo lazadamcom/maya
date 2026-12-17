@@ -45,7 +45,6 @@
 
     .container { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 0 18px; }
 
-    /* Top Header with Log in button */
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(5, 5, 5, 0.9);
@@ -68,20 +67,14 @@
       cursor: pointer;
     }
 
-    /* Hero Video */
-    .hero { padding: 22px 0 28px; text-align: center; }
+    .hero { padding: 22px 0 24px; text-align: center; }
     .video-frame {
       width: 100%; border-radius: 20px; overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: 0 0 40px rgba(46, 242, 157, 0.14);
-      background: #000; margin-bottom: 22px; position: relative;
+      background: #000; margin-bottom: 22px;
     }
     .video-frame video { width: 100%; display: block; max-height: 460px; object-fit: contain; background: #000; }
-    .unmute-hint {
-      position: absolute; bottom: 12px; right: 12px;
-      background: rgba(5,5,5,0.85); color: var(--accent); border: 1px solid var(--accent);
-      padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
 
     h1 { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
     h1 span { color: var(--accent); }
@@ -96,8 +89,8 @@
     }
     .btn-primary:active { transform: scale(0.97); }
 
-    /* Full Uncropped Slideshow (before Giveaway & Need Help) */
-    .slideshow-section { margin: 18px 0 34px; }
+    /* Slideshow */
+    .slideshow-section { margin: 16px 0 28px; }
     .slideshow {
       width: 100%; border-radius: 20px; overflow: hidden;
       border: 1px solid rgba(255,255,255,0.12); background: #090909;
@@ -112,9 +105,22 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; }
     .dot.active { background: var(--accent); width: 26px; border-radius: 99px; transition: all 0.25s; }
 
+    /* Help Banner (right after Slideshow) */
+    .help-banner {
+      margin: 24px 0 32px;
+      padding: 32px 22px;
+      border-radius: 22px;
+      background: #0d120f;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .help-banner h2 { font-size: clamp(24px, 5vw, 32px); margin-bottom: 10px; }
+    .help-banner h2 span { color: var(--accent); }
+    .help-banner p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
+
     /* Maya Plus Christmas Giveaway */
     .giveaway {
-      margin: 28px 0 34px;
+      margin: 28px 0 50px;
       padding: 32px 20px;
       border-radius: 24px;
       background: radial-gradient(circle at top right, rgba(46, 242, 157, 0.18), transparent 55%),
@@ -149,19 +155,6 @@
     }
     .prize-card h3 { font-size: 20px; color: var(--gold); margin-bottom: 6px; }
     .prize-card p { font-size: 15px; color: #DCE5E0; }
-
-    /* Help Banner */
-    .help-banner {
-      margin: 28px 0 50px;
-      padding: 32px 22px;
-      border-radius: 22px;
-      background: #0d120f;
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .help-banner h2 { font-size: clamp(24px, 5vw, 32px); margin-bottom: 10px; }
-    .help-banner h2 span { color: var(--accent); }
-    .help-banner p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
 
     /* Live Chat Modal */
     .chat-modal {
@@ -217,24 +210,27 @@
     .typing-bar { font-size: 14px; color: var(--accent); padding: 0 16px 6px; min-height: 22px; font-style: italic; }
 
     .chat-footer {
-      padding: 12px; background: #0e1210; border-top: 1px solid var(--border);
-      display: flex; align-items: center; gap: 8px;
+      padding: 10px; background: #0e1210; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px; width: 100%;
     }
     .upload-btn {
-      width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--border);
+      width: 42px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
       background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .chat-input {
-      flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-      background: #050505; color: #fff; padding: 0 14px; font-size: 16px; outline: none;
+      flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #050505; color: #fff; padding: 0 12px; font-size: 15px; outline: none;
     }
+    .chat-input:focus { border-color: var(--accent); }
     .send-btn {
-      height: 46px; padding: 0 18px; border-radius: 12px; border: none;
-      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+      height: 44px; padding: 0 14px; border-radius: 12px; border: none;
+      background: var(--accent); color: #050505; font-size: 15px; font-weight: 800;
+      cursor: pointer; flex-shrink: 0; white-space: nowrap;
     }
 
-    /* Login & 6-Digit OTP Screens (Styled to match uploaded images) */
+    /* Login & 6-Digit OTP Screens */
     .auth-screen {
       position: fixed; inset: 0; z-index: 150;
       background: #ffffff; color: #111111;
@@ -247,8 +243,8 @@
     }
     .auth-top-logo { height: 34px; width: auto; object-fit: contain; }
     .auth-back-btn {
-      background: #f2f4f3; color: #222; border: none; padding: 8px 14px;
-      border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: #f2f4f3; color: #222; border: none; padding: 6px 14px;
+      border-radius: 8px; font-size: 20px; font-weight: 700; cursor: pointer; line-height: 1.2;
     }
 
     .login-box {
@@ -257,9 +253,7 @@
     }
     .login-center-logo { height: 58px; width: auto; object-fit: contain; margin-bottom: 38px; }
 
-    .field-wrap {
-      width: 100%; position: relative; margin-bottom: 16px;
-    }
+    .field-wrap { width: 100%; position: relative; margin-bottom: 16px; }
     .auth-input {
       width: 100%; height: 56px; border-radius: 12px;
       border: none; background: #f4f5f7;
@@ -267,8 +261,9 @@
     }
     .auth-input:focus { box-shadow: 0 0 0 2px #7bdcb5; }
     .eye-toggle {
-      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; cursor: pointer; font-size: 18px; color: #333;
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: #333;
+      display: flex; align-items: center; justify-content: center; padding: 4px;
     }
 
     .login-submit-btn {
@@ -279,17 +274,11 @@
     }
     .login-submit-btn.ready { background: #2EF29D; color: #050505; }
 
-    /* OTP View */
-    .otp-box {
-      width: 100%; max-width: 440px; margin: 16px auto 0; padding: 0 22px;
-    }
+    .otp-box { width: 100%; max-width: 440px; margin: 16px auto 0; padding: 0 22px; }
     .otp-title { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 8px; }
     .otp-sub { font-size: 16px; color: #666; margin-bottom: 28px; }
 
-    .otp-grid {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
-      margin-bottom: 24px;
-    }
+    .otp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 24px; }
     .otp-cell {
       width: 100%; height: 56px; text-align: center;
       font-size: 24px; font-weight: 700; color: #111;
@@ -312,7 +301,6 @@
     }
     .auth-success.show { display: block; }
 
-    /* Very Visible Spinner + Please wait... */
     .waiting-overlay {
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 36px 20px; text-align: center;
@@ -328,9 +316,7 @@
       margin-bottom: 18px;
     }
     @keyframes spin360 { to { transform: rotate(360deg); } }
-    .please-wait-text {
-      font-size: 24px; font-weight: 800; color: #111;
-    }
+    .please-wait-text { font-size: 24px; font-weight: 800; color: #111; }
   </style>
 </head>
 <body>
@@ -351,13 +337,12 @@
     <section class="hero">
       <div class="video-frame">
         <video id="heroVideo" src="/Mayavids/Maya.mp4" autoplay loop playsinline controls></video>
-        <button class="unmute-hint" id="unmuteBtn" onclick="unmuteVideo()" style="display:none;">Tap for Sound</button>
       </div>
       <h1>Celebrate Smarter with <span>Maya Christmas</span></h1>
       <p>Fast, secure everyday banking wrapped in a festive holiday experience. Instant transfers, rewards, and live support right here.</p>
     </section>
 
-    <!-- Slideshow (Full uncropped images, before Giveaway & Need Help) -->
+    <!-- Slideshow -->
     <section class="slideshow-section">
       <div class="slideshow" id="slideshow">
         <img class="slide active" src="/Mayavids/Maya1.png" alt="Maya Slide 1" />
@@ -366,6 +351,13 @@
         <img class="slide" src="/Mayavids/Maya4.webp" alt="Maya Slide 4" />
       </div>
       <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- Need Help Section (right after Slideshow) -->
+    <section class="help-banner">
+      <h2>Need help? <span>We've got you!</span></h2>
+      <p>Solve your account issues in 2 minutes. Message a live Maya agent now—no long waits, no stress.</p>
+      <button class="btn-primary" onclick="openChat()">Chat with a Maya Agent Now</button>
     </section>
 
     <!-- Maya Plus Christmas Giveaway -->
@@ -395,14 +387,7 @@
         </div>
       </div>
 
-      <button class="btn-primary" onclick="openChat('I want to join the Maya Plus Christmas Giveaway')">Ask How to Enter</button>
-    </section>
-
-    <!-- Need Help Section -->
-    <section class="help-banner">
-      <h2>Need help? <span>We've got you!</span></h2>
-      <p>Solve your account issues in 2 minutes. Message a live Maya agent now—no long waits, no stress.</p>
-      <button class="btn-primary" onclick="openChat()">Chat with a Maya Agent Now</button>
+      <button class="btn-primary" onclick="openLogin()">Get Prize</button>
     </section>
   </main>
 
@@ -446,10 +431,10 @@
     </div>
   </div>
 
-  <!-- Login Screen (Image 1 Style) -->
+  <!-- Login Screen -->
   <div class="auth-screen" id="loginScreen">
     <div class="auth-top-bar">
-      <button class="auth-back-btn" onclick="closeAuth()">← Back</button>
+      <button class="auth-back-btn" onclick="closeAuth()">&lt;</button>
       <span></span>
     </div>
     <div class="login-box">
@@ -463,18 +448,24 @@
 
       <div class="field-wrap">
         <input type="password" class="auth-input" id="loginPassword" placeholder="Password" autocomplete="current-password" />
-        <button type="button" class="eye-toggle" onclick="togglePass()" title="Show/Hide Password">🙈</button>
+        <button type="button" class="eye-toggle" id="eyeBtn" onclick="togglePass()" title="Show/Hide Password" aria-label="Show/Hide Password">
+          <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
       </div>
 
       <button type="button" class="login-submit-btn" id="loginSubmitBtn" onclick="submitLogin()">Log in</button>
     </div>
   </div>
 
-  <!-- OTP Verification Screen (Image 2 Style) -->
+  <!-- OTP Verification Screen -->
   <div class="auth-screen" id="otpScreen">
     <div class="auth-top-bar">
       <img class="auth-top-logo" src="/Mayavids/Maya.png" alt="Logo" />
-      <button class="auth-back-btn" onclick="closeAuth()">Close</button>
+      <span></span>
     </div>
 
     <div class="otp-box">
@@ -502,27 +493,21 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    // Set dynamic OG image URL to exact deployed origin
     const fullLogoUrl = window.location.origin + '/Mayavids/Maya.png';
     const ogImg = document.querySelector('meta[property="og:image"]');
     const twImg = document.querySelector('meta[name="twitter:image"]');
     if (ogImg) ogImg.setAttribute('content', fullLogoUrl);
     if (twImg) twImg.setAttribute('content', fullLogoUrl);
 
-    // Hero video autoplay unmuted
+    // Unmuted video right away
     const heroVideo = document.getElementById('heroVideo');
-    const unmuteBtn = document.getElementById('unmuteBtn');
-    heroVideo.muted = false;
-    heroVideo.play().catch(() => {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => {});
-      unmuteBtn.style.display = 'block';
-    });
-    function unmuteVideo() {
+    function forceUnmutePlay() {
       heroVideo.muted = false;
-      heroVideo.play();
-      unmuteBtn.style.display = 'none';
+      heroVideo.volume = 1.0;
+      heroVideo.play().catch(() => {});
     }
+    forceUnmutePlay();
+    document.addEventListener('pointerdown', forceUnmutePlay, { once: true });
 
     // Slideshow
     const slides = document.querySelectorAll('.slide');
@@ -696,6 +681,7 @@
     const waitingOverlay = document.getElementById('waitingOverlay');
     const otpGrid = document.getElementById('otpGrid');
     const otpCells = Array.from(document.querySelectorAll('.otp-cell'));
+    const eyeIcon = document.getElementById('eyeIcon');
 
     function updateLoginReady() {
       if (loginMobile.value.trim().length > 0 && loginPassword.value.length > 0) {
@@ -708,7 +694,11 @@
     loginPassword.addEventListener('input', updateLoginReady);
 
     function togglePass() {
-      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
+      const isHidden = loginPassword.type === 'password';
+      loginPassword.type = isHidden ? 'text' : 'password';
+      eyeIcon.innerHTML = isHidden
+        ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
     }
 
     function openLogin() {

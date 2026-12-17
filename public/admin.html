@@ -14,95 +14,108 @@
       --border: rgba(46, 242, 157, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; }
+    html, body {
+      width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: var(--bg); color: var(--text); height: 100dvh;
+      display: flex; flex-direction: column;
+    }
 
     header {
-      padding: 14px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
-    header h1 { font-size: 18px; color: var(--accent); }
+    header h1 { font-size: 17px; color: var(--accent); }
 
-    .layout { flex: 1; display: flex; overflow: hidden; }
+    .layout { flex: 1; min-height: 0; width: 100%; display: flex; overflow: hidden; }
     .sidebar {
       width: 100%; max-width: 310px; background: #090b0a; border-right: 1px solid var(--border);
       overflow-y: auto; padding: 10px;
     }
     .session-item {
-      padding: 14px; border-radius: 12px; background: #111614; margin-bottom: 8px;
-      cursor: pointer; border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center;
+      padding: 13px; border-radius: 12px; background: #111614; margin-bottom: 8px;
+      cursor: pointer; border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .session-item.active { border-color: var(--accent); background: #141f1a; }
-    .session-name { font-size: 16px; font-weight: 700; }
-    .session-last { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .badge { background: var(--accent); color: #050505; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+    .session-name { font-size: 15px; font-weight: 700; }
+    .session-last { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge { background: var(--accent); color: #050505; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; flex-shrink: 0; }
 
-    .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); }
-    .chat-top {
-      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+    .chat-area {
+      flex: 1 1 auto; min-width: 0; min-height: 0; width: 100%;
+      display: flex; flex-direction: column; background: var(--bg); overflow: hidden;
     }
-    .back-btn { display: none; background: #1a211e; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
+    .chat-top {
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .back-btn { display: none; background: #1a211e; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-size: 14px; flex-shrink: 0; }
 
     .auth-control-card {
       background: #101613; border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: none; flex-direction: column; gap: 10px;
+      padding: 10px 14px; display: none; flex-direction: column; gap: 8px; flex-shrink: 0;
     }
     .auth-control-card.show { display: flex; }
-    .auth-details { font-size: 14px; color: #dce7e2; line-height: 1.5; }
+    .auth-details { font-size: 13px; color: #dce7e2; line-height: 1.45; word-break: break-word; }
     .auth-details strong { color: var(--accent); }
-    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .act-btn {
-      border: none; border-radius: 9px; padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+      border: none; border-radius: 8px; padding: 8px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .btn-approve { background: #2EF29D; color: #050505; }
     .btn-wrong-otp { background: #ef4444; color: #fff; }
     .btn-resend { background: #3b82f6; color: #fff; }
     .btn-login-err { background: #f59e0b; color: #050505; }
 
-    .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+    .messages {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; width: 100%;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; min-width: 0; }
     .msg-row.admin { align-self: flex-end; align-items: flex-end; }
     .msg-row.user { align-self: flex-start; align-items: flex-start; }
 
-    .bubble { padding: 12px 15px; border-radius: 16px; font-size: 16px; line-height: 1.45; word-break: break-word; }
+    .bubble {
+      padding: 11px 14px; border-radius: 15px; font-size: 15px; line-height: 1.42;
+      overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
+    }
     .msg-row.admin .bubble { background: var(--accent); color: #050505; font-weight: 600; }
     .msg-row.user .bubble { background: #171c1a; color: #fff; border: 1px solid rgba(255,255,255,0.08); }
-    .msg-img { max-width: 220px; border-radius: 10px; margin-top: 6px; display: block; }
+    .msg-img { max-width: 100%; border-radius: 10px; margin-top: 6px; display: block; }
     .file-card {
-      display: inline-flex; margin-top: 6px; padding: 9px 12px; border-radius: 8px;
-      background: rgba(0,0,0,0.25); color: inherit; text-decoration: none; font-size: 14px; font-weight: 700;
+      display: inline-flex; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+      background: rgba(0,0,0,0.25); color: inherit; text-decoration: none; font-size: 13px; font-weight: 700;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .typing { font-size: 14px; color: var(--accent); padding: 0 16px 6px; min-height: 22px; font-style: italic; }
+    .meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .typing { font-size: 13px; color: var(--accent); padding: 0 14px 4px; min-height: 18px; font-style: italic; flex-shrink: 0; }
 
-    /* Tap-to-fill / Editable Quick Replies Bar */
     .quick-replies-bar {
-      padding: 8px 12px; background: #0a0d0c; border-top: 1px solid rgba(255,255,255,0.06);
-      display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;
+      padding: 8px 10px; background: #0a0d0c; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; flex-shrink: 0; width: 100%;
     }
     .qr-chip {
       background: #131c18; color: var(--accent); border: 1px solid var(--border);
-      border-radius: 99px; padding: 7px 12px; font-size: 13px; font-weight: 700;
+      border-radius: 99px; padding: 7px 11px; font-size: 12px; font-weight: 700;
       cursor: pointer; flex-shrink: 0;
     }
     .qr-chip:active { background: var(--accent); color: #050505; }
 
     .footer {
-      padding: 10px 12px; background: var(--panel); border-top: 1px solid var(--border);
-      display: flex; gap: 6px; align-items: center; width: 100%;
+      padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--border);
+      display: flex; gap: 6px; align-items: center; flex-shrink: 0; width: 100%;
     }
     .upload-btn {
-      width: 42px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
-      background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer; flex-shrink: 0;
+      width: 40px; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: #141a17; color: var(--accent); font-size: 19px; cursor: pointer; flex-shrink: 0;
     }
     input[type="text"] {
-      flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; border-radius: 12px;
+      flex: 1 1 auto; min-width: 0; width: 100%; height: 42px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.14);
-      background: #050505; color: #fff; padding: 0 12px; font-size: 15px; outline: none;
+      background: #050505; color: #fff; padding: 0 10px; font-size: 14px; outline: none;
     }
     .send-btn {
-      height: 44px; padding: 0 14px; border-radius: 12px; border: none;
-      background: var(--accent); color: #050505; font-size: 15px; font-weight: 800;
+      height: 42px; padding: 0 12px; border-radius: 10px; border: none;
+      background: var(--accent); color: #050505; font-size: 14px; font-weight: 800;
       cursor: pointer; flex-shrink: 0; white-space: nowrap;
     }
 
@@ -129,7 +142,7 @@
     <section class="chat-area">
       <div class="chat-top">
         <button class="back-btn" onclick="document.body.classList.remove('chat-open')">&lt; Chats</button>
-        <span id="activeTitle">Select a chat</span>
+        <span id="activeTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Select a chat</span>
       </div>
 
       <div class="auth-control-card" id="authControlCard">
@@ -145,7 +158,6 @@
       <div class="messages" id="messages"></div>
       <div class="typing" id="typing"></div>
 
-      <!-- Quick Professional Responses for Each Issue (Tap to load & edit in input) -->
       <div class="quick-replies-bar" id="quickRepliesBar">
         <button class="qr-chip" onclick="useQuickReply('Hi! I see you are having trouble logging in. Please share your registered mobile number and any error message you see so I can help fix it right away.')">Can't Login</button>
         <button class="qr-chip" onclick="useQuickReply('Hello! Sorry about the cash-in issue. Please share your transaction reference or a screenshot of the receipt so we can check it immediately.')">Cash-in problem</button>
@@ -159,7 +171,7 @@
       <div class="footer">
         <input type="file" id="fileInput" style="display:none" />
         <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+</button>
-        <input type="text" id="replyInput" placeholder="Tap a quick reply above or type & edit..." autocomplete="off" />
+        <input type="text" id="replyInput" placeholder="Tap quick reply or type..." autocomplete="off" />
         <button class="send-btn" onclick="sendReply()">Send</button>
       </div>
     </section>

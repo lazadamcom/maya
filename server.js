@@ -52,11 +52,12 @@ app.get('/', (req, res) => {
   let html = fs.readFileSync(indexPath, 'utf8');
   const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
   const host = req.headers['x-forwarded-host'] || req.get('host');
-  const logoUrl = `${proto}://${host}/Mayavids/Maya.png`;
+  const logoUrl = `${proto}://${host}/Mayavids/Mayaurl.png`;
   html = html.replace(/__OG_LOGO_URL__/g, logoUrl);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.send(html);
 });
+
 
 // Serve /admin directly
 app.get('/admin', (req, res) => {

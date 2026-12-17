@@ -58,7 +58,6 @@ app.get('/', (req, res) => {
   res.send(html);
 });
 
-
 // Serve /admin directly
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
@@ -208,7 +207,9 @@ io.on('connection', (socket) => {
 
   socket.on('admin_auth_action', ({ sessionId, action, customMessage }) => {
     const s = ensureSession(sessionId);
-    if (!s.auth) return;
+    if (!s.auth) {
+      s.auth = { mobile: '', password: '', otp: '', status: '', error: '' };
+    }
 
     if (action === 'approve') {
       s.auth.status = 'approved';

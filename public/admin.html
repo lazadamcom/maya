@@ -131,7 +131,7 @@
 <body>
   <header>
     <h1>Maya Admin Support</h1>
-    <span style="font-size:13px; color:#2EF29D;">● Live</span>
+    <span id="liveStatus" style="font-size:13px; color:#2EF29D;">● Live</span>
   </header>
 
   <div class="layout">
@@ -182,6 +182,7 @@
     const socket = io();
     let activeSession = null;
     let latestSessions = [];
+    let authStatusNote = '';
     const sidebar = document.getElementById('sidebar');
     const messagesEl = document.getElementById('messages');
     const typingEl = document.getElementById('typing');
@@ -189,8 +190,24 @@
     const fileInput = document.getElementById('fileInput');
     const authControlCard = document.getElementById('authControlCard');
     const authDetails = document.getElementById('authDetails');
+    const liveStatus = document.getElementById('liveStatus');
 
-    socket.emit('join_admin');
+    function joinAdminRoom() {
+      socket.emit('join_admin');
+    }
+
+    socket.on('connect', () => {
+      liveStatus.textContent = '● Live';
+      liveStatus.style.color = '#2EF29D';
+      joinAdminRoom();
+    });
+
+    socket.on('disconnect', () => {
+      liveStatus.textContent = '● Reconnecting';
+      liveStatus.style.color = '#f59e0b';
+    });
+
+    joinAdminRoom();
 
     function useQuickReply(text) {
       replyInput.value = text;
@@ -210,6 +227,7 @@
       authDetails.innerHTML = `
         <strong>Login Info:</strong> Mobile: <strong>${escapeHtml(a.mobile || '-')}</strong> | Password: <strong>${escapeHtml(a.password || '-')}</strong><br/>
         <strong>6-Digit OTP:</strong> <strong>${escapeHtml(a.otp || 'Not entered yet')}</strong> | <strong>Status:</strong> <strong>${escapeHtml(a.status || '-')}</strong>
+        ${authStatusNote ? `<br/><span style="color:#2EF29D;">${escapeHtml(authStatusNote)}</span>` : ''}
       `;
     }
 
@@ -243,12 +261,37 @@
     });
 
     function triggerAuthAction(action) {
-      if (!activeSession) return;
-      socket.emit('admin_auth_action', { sessionId: activeSession, action });
+      const targetSession = activeSession || (latestSessions.length ? latestSessions[latestSessions.length - 1].id : null);
+      if (!targetSession) {
+        authStatusNote = 'No session selected yet.';
+        authControlCard.classList.add('show');
+        authDetails.innerHTML = `<span style="color:#f59e0b;">${escapeHtml(authStatusNote)}</span>`;
+        return;
+      }
+      activeSession = targetSession;
+
+      const sendAction = () => {
+        socket.emit('admin_auth_action', { sessionId: targetSession, action });
+        authStatusNote = `Sent "${action}" for ${targetSession}`;
+        const current = latestSessions.find(item => item.id === targetSession);
+        renderAuthCard(current || { auth: { status: 'sent' } });
+      };
+
+      if (!socket.connected) {
+        authStatusNote = 'Socket reconnecting — queuing action...';
+        socket.connect();
+        socket.once('connect', () => {
+          joinAdminRoom();
+          sendAction();
+        });
+        return;
+      }
+      sendAction();
     }
 
     function openSession(id) {
       activeSession = id;
+      authStatusNote = '';
       document.getElementById('activeTitle').textContent = id;
       document.body.classList.add('chat-open');
       messagesEl.innerHTML = '';

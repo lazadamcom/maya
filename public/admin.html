@@ -43,7 +43,6 @@
     }
     .back-btn { display: none; background: #1a211e; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
 
-    /* Auth Control Bar inside Admin */
     .auth-control-card {
       background: #101613; border-bottom: 1px solid var(--border);
       padding: 12px 16px; display: none; flex-direction: column; gap: 10px;
@@ -76,21 +75,35 @@
     .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .typing { font-size: 14px; color: var(--accent); padding: 0 16px 6px; min-height: 22px; font-style: italic; }
 
+    /* Tap-to-fill / Editable Quick Replies Bar */
+    .quick-replies-bar {
+      padding: 8px 12px; background: #0a0d0c; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;
+    }
+    .qr-chip {
+      background: #131c18; color: var(--accent); border: 1px solid var(--border);
+      border-radius: 99px; padding: 7px 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .qr-chip:active { background: var(--accent); color: #050505; }
+
     .footer {
-      padding: 12px; background: var(--panel); border-top: 1px solid var(--border);
-      display: flex; gap: 8px; align-items: center;
+      padding: 10px 12px; background: var(--panel); border-top: 1px solid var(--border);
+      display: flex; gap: 6px; align-items: center; width: 100%;
     }
     .upload-btn {
-      width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--border);
-      background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer;
+      width: 42px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+      background: #141a17; color: var(--accent); font-size: 20px; cursor: pointer; flex-shrink: 0;
     }
     input[type="text"] {
-      flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-      background: #050505; color: #fff; padding: 0 14px; font-size: 16px; outline: none;
+      flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #050505; color: #fff; padding: 0 12px; font-size: 15px; outline: none;
     }
     .send-btn {
-      height: 46px; padding: 0 18px; border-radius: 12px; border: none;
-      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800; cursor: pointer;
+      height: 44px; padding: 0 14px; border-radius: 12px; border: none;
+      background: var(--accent); color: #050505; font-size: 15px; font-weight: 800;
+      cursor: pointer; flex-shrink: 0; white-space: nowrap;
     }
 
     @media (max-width: 700px) {
@@ -115,7 +128,7 @@
 
     <section class="chat-area">
       <div class="chat-top">
-        <button class="back-btn" onclick="document.body.classList.remove('chat-open')">← Chats</button>
+        <button class="back-btn" onclick="document.body.classList.remove('chat-open')">&lt; Chats</button>
         <span id="activeTitle">Select a chat</span>
       </div>
 
@@ -131,10 +144,22 @@
 
       <div class="messages" id="messages"></div>
       <div class="typing" id="typing"></div>
+
+      <!-- Quick Professional Responses for Each Issue (Tap to load & edit in input) -->
+      <div class="quick-replies-bar" id="quickRepliesBar">
+        <button class="qr-chip" onclick="useQuickReply('Hi! I see you are having trouble logging in. Please share your registered mobile number and any error message you see so I can help fix it right away.')">Can't Login</button>
+        <button class="qr-chip" onclick="useQuickReply('Hello! Sorry about the cash-in issue. Please share your transaction reference or a screenshot of the receipt so we can check it immediately.')">Cash-in problem</button>
+        <button class="qr-chip" onclick="useQuickReply('Hi there! We are checking your delayed transaction now. Please send the reference number and time of transfer so we can speed this up.')">Delayed Transaction</button>
+        <button class="qr-chip" onclick="useQuickReply('Hello! For PIN or OTP issues, please check your signal/messages and confirm the mobile number linked to your account so we can assist you.')">Forgot PIN / OTP</button>
+        <button class="qr-chip" onclick="useQuickReply('Hi! We can help with your account verification. Please upload a clear photo of your valid ID or let us know what step is stuck.')">Account Verification</button>
+        <button class="qr-chip" onclick="useQuickReply('Merry Christmas! To join the Maya Plus Christmas Giveaway for cash and iPhones, tap Log in at the top and complete your account verification before the countdown ends.')">Giveaway Question</button>
+        <button class="qr-chip" onclick="useQuickReply('Hello! Let us help with your card or transfer issue. Please share the details or screenshot so we can resolve it quickly.')">Card / Transfer</button>
+      </div>
+
       <div class="footer">
         <input type="file" id="fileInput" style="display:none" />
         <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+</button>
-        <input type="text" id="replyInput" placeholder="Write a reply..." autocomplete="off" />
+        <input type="text" id="replyInput" placeholder="Tap a quick reply above or type & edit..." autocomplete="off" />
         <button class="send-btn" onclick="sendReply()">Send</button>
       </div>
     </section>
@@ -154,6 +179,14 @@
     const authDetails = document.getElementById('authDetails');
 
     socket.emit('join_admin');
+
+    function useQuickReply(text) {
+      replyInput.value = text;
+      replyInput.focus();
+      if (activeSession) {
+        socket.emit('typing', { sessionId: activeSession, sender: 'admin', isTyping: true });
+      }
+    }
 
     function renderAuthCard(session) {
       if (!session || !session.auth) {

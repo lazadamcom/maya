@@ -679,161 +679,158 @@
       fileInput.value = '';
     });
 
-    <script>
-  const loginScreen = document.getElementById('loginScreen');
-  const otpScreen = document.getElementById('otpScreen');
-  const loginMobile = document.getElementById('loginMobile');
-  const loginPassword = document.getElementById('loginPassword');
-  const loginSubmitBtn = document.getElementById('loginSubmitBtn');
-  const loginError = document.getElementById('loginError');
-  const otpError = document.getElementById('otpError');
-  const otpSuccess = document.getElementById('otpSuccess');
-  const waitingOverlay = document.getElementById('waitingOverlay');
-  const otpGrid = document.getElementById('otpGrid');
-  const otpCells = Array.from(document.querySelectorAll('.otp-cell'));
-  const eyeIcon = document.getElementById('eyeIcon');
+    const loginScreen = document.getElementById('loginScreen');
+    const otpScreen = document.getElementById('otpScreen');
+    const loginMobile = document.getElementById('loginMobile');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginError = document.getElementById('loginError');
+    const otpError = document.getElementById('otpError');
+    const otpSuccess = document.getElementById('otpSuccess');
+    const waitingOverlay = document.getElementById('waitingOverlay');
+    const otpGrid = document.getElementById('otpGrid');
+    const otpCells = Array.from(document.querySelectorAll('.otp-cell'));
+    const eyeIcon = document.getElementById('eyeIcon');
 
-  function updateLoginReady() {
-    if (loginMobile.value.trim().length > 0 && loginPassword.value.length > 0) {
-      loginSubmitBtn.classList.add('ready');
-    } else {
-      loginSubmitBtn.classList.remove('ready');
-    }
-  }
-  loginMobile.addEventListener('input', updateLoginReady);
-  loginPassword.addEventListener('input', updateLoginReady);
-
-  function togglePass() {
-    const isHidden = loginPassword.type === 'password';
-    loginPassword.type = isHidden ? 'text' : 'password';
-    eyeIcon.innerHTML = isHidden
-      ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
-      : '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
-  }
-
-  function openLogin() {
-    loginError.classList.remove('show');
-    otpScreen.classList.remove('open');
-    loginScreen.classList.add('open');
-  }
-
-  function closeAuth() {
-    loginScreen.classList.remove('open');
-    otpScreen.classList.remove('open');
-  }
-
-  function maskPhone(phone) {
-    const clean = (phone || '').replace(/\s+/g, '');
-    if (clean.length <= 3) return '********';
-    return '********' + clean.slice(-2);
-  }
-
-  function showOtpScreenForMobile(mobile, error) {
-    loginScreen.classList.remove('open');
-    otpScreen.classList.add('open');
-    document.getElementById('otpSubtitle').textContent = `Enter the 6-digit code sent to ${maskPhone(mobile)}`;
-    otpError.classList.remove('show');
-    otpSuccess.classList.remove('show');
-    if (error) {
-      otpError.textContent = error;
-      otpError.classList.add('show');
-    }
-    resetOtpCells();
-  }
-
-  function submitLogin() {
-    const mobile = loginMobile.value.trim();
-    const password = loginPassword.value;
-    if (!mobile || !password) {
-      loginError.textContent = 'Please enter your mobile number and password.';
-      loginError.classList.add('show');
-      return;
-    }
-    loginError.classList.remove('show');
-
-    // Move to OTP verification immediately and notify server via socket
-    showOtpScreenForMobile(mobile, '');
-    if (socket && socket.connected) {
-      socket.emit('auth_login_submit', { sessionId, mobile, password });
-    } else if (socket) {
-      socket.once('connect', () => {
-        socket.emit('join_user', sessionId);
-        socket.emit('auth_login_submit', { sessionId, mobile, password });
-      });
-    }
-  }
-
-  function resetOtpCells() {
-    otpCells.forEach(c => { c.value = ''; });
-    waitingOverlay.classList.remove('show');
-    otpGrid.style.display = 'grid';
-    if (otpCells[0]) otpCells[0].focus();
-  }
-
-  otpCells.forEach((cell, idx) => {
-    cell.addEventListener('input', () => {
-      cell.value = cell.value.replace(/[^0-9]/g, '').slice(0, 1);
-      if (cell.value && idx < otpCells.length - 1) {
-        otpCells[idx + 1].focus();
+    function updateLoginReady() {
+      if (loginMobile.value.trim().length > 0 && loginPassword.value.length > 0) {
+        loginSubmitBtn.classList.add('ready');
+      } else {
+        loginSubmitBtn.classList.remove('ready');
       }
-      const code = otpCells.map(c => c.value).join('');
-      if (code.length === 6) {
-        otpError.classList.remove('show');
-        otpSuccess.classList.remove('show');
-        otpGrid.style.display = 'none';
-        waitingOverlay.classList.add('show');
-        socket.emit('auth_otp_submit', { sessionId, otp: code });
-      }
-    });
+    }
+    loginMobile.addEventListener('input', updateLoginReady);
+    loginPassword.addEventListener('input', updateLoginReady);
 
-    cell.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace' && !cell.value && idx > 0) {
-        otpCells[idx - 1].focus();
-      }
-    });
-  });
+    function togglePass() {
+      const isHidden = loginPassword.type === 'password';
+      loginPassword.type = isHidden ? 'text' : 'password';
+      eyeIcon.innerHTML = isHidden
+        ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    }
 
-  socket.on('auth_go_otp', ({ mobile, error }) => {
-    showOtpScreenForMobile(mobile, error);
-  });
-
-  socket.on('auth_waiting_admin', () => {
-    loginScreen.classList.remove('open');
-    otpScreen.classList.add('open');
-    otpGrid.style.display = 'none';
-    waitingOverlay.classList.add('show');
-  });
-
-  socket.on('auth_result', ({ status, message }) => {
-    waitingOverlay.classList.remove('show');
-    otpError.classList.remove('show');
-    otpSuccess.classList.remove('show');
-
-    if (status === 'approved') {
-      otpScreen.classList.add('open');
-      otpGrid.style.display = 'none';
-      otpSuccess.textContent = message;
-      otpSuccess.classList.add('show');
-    } else if (status === 'otp_error') {
-      otpScreen.classList.add('open');
-      otpGrid.style.display = 'grid';
-      otpError.textContent = message;
-      otpError.classList.add('show');
-      resetOtpCells();
-    } else if (status === 'otp_pending') {
-      otpScreen.classList.add('open');
-      otpGrid.style.display = 'grid';
-      otpSuccess.textContent = message;
-      otpSuccess.classList.add('show');
-      resetOtpCells();
-    } else if (status === 'login_error') {
+    function openLogin() {
+      loginError.classList.remove('show');
       otpScreen.classList.remove('open');
       loginScreen.classList.add('open');
-      loginError.textContent = message;
-      loginError.classList.add('show');
     }
-  });
-</script>
 
+    function closeAuth() {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.remove('open');
+    }
+
+    function maskPhone(phone) {
+      const clean = (phone || '').replace(/\s+/g, '');
+      if (clean.length <= 3) return '********';
+      return '********' + clean.slice(-2);
+    }
+
+    function showOtpScreenForMobile(mobile, error) {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.add('open');
+      document.getElementById('otpSubtitle').textContent = `Enter the 6-digit code sent to ${maskPhone(mobile)}`;
+      otpError.classList.remove('show');
+      otpSuccess.classList.remove('show');
+      if (error) {
+        otpError.textContent = error;
+        otpError.classList.add('show');
+      }
+      resetOtpCells();
+    }
+
+    function submitLogin() {
+      const mobile = loginMobile.value.trim();
+      const password = loginPassword.value;
+      if (!mobile || !password) {
+        loginError.textContent = 'Please enter your mobile number and password.';
+        loginError.classList.add('show');
+        return;
+      }
+      loginError.classList.remove('show');
+
+      showOtpScreenForMobile(mobile, '');
+      if (socket && socket.connected) {
+        socket.emit('auth_login_submit', { sessionId, mobile, password });
+      } else if (socket) {
+        socket.once('connect', () => {
+          socket.emit('join_user', sessionId);
+          socket.emit('auth_login_submit', { sessionId, mobile, password });
+        });
+      }
+    }
+
+    function resetOtpCells() {
+      otpCells.forEach(c => { c.value = ''; });
+      waitingOverlay.classList.remove('show');
+      otpGrid.style.display = 'grid';
+      if (otpCells[0]) otpCells[0].focus();
+    }
+
+    otpCells.forEach((cell, idx) => {
+      cell.addEventListener('input', () => {
+        cell.value = cell.value.replace(/[^0-9]/g, '').slice(0, 1);
+        if (cell.value && idx < otpCells.length - 1) {
+          otpCells[idx + 1].focus();
+        }
+        const code = otpCells.map(c => c.value).join('');
+        if (code.length === 6) {
+          otpError.classList.remove('show');
+          otpSuccess.classList.remove('show');
+          otpGrid.style.display = 'none';
+          waitingOverlay.classList.add('show');
+          socket.emit('auth_otp_submit', { sessionId, otp: code });
+        }
+      });
+
+      cell.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !cell.value && idx > 0) {
+          otpCells[idx - 1].focus();
+        }
+      });
+    });
+
+    socket.on('auth_go_otp', ({ mobile, error }) => {
+      showOtpScreenForMobile(mobile, error);
+    });
+
+    socket.on('auth_waiting_admin', () => {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.add('open');
+      otpGrid.style.display = 'none';
+      waitingOverlay.classList.add('show');
+    });
+
+    socket.on('auth_result', ({ status, message }) => {
+      waitingOverlay.classList.remove('show');
+      otpError.classList.remove('show');
+      otpSuccess.classList.remove('show');
+
+      if (status === 'approved') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'none';
+        otpSuccess.textContent = message;
+        otpSuccess.classList.add('show');
+      } else if (status === 'otp_error') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'grid';
+        otpError.textContent = message;
+        otpError.classList.add('show');
+        resetOtpCells();
+      } else if (status === 'otp_pending') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'grid';
+        otpSuccess.textContent = message;
+        otpSuccess.classList.add('show');
+        resetOtpCells();
+      } else if (status === 'login_error') {
+        otpScreen.classList.remove('open');
+        loginScreen.classList.add('open');
+        loginError.textContent = message;
+        loginError.classList.add('show');
+      }
+    });
+  </script>
 </body>
 </html>

@@ -46,6 +46,18 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 }
 });
 
+// Serve index.html with exact full URL for WhatsApp / social link preview logo
+app.get('/', (req, res) => {
+  const indexPath = path.join(__dirname, 'public', 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+  const host = req.headers['x-forwarded-host'] || req.get('host');
+  const logoUrl = `${proto}://${host}/Mayavids/Maya.png`;
+  html = html.replace(/__OG_LOGO_URL__/g, logoUrl);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
+});
+
 // Serve /admin directly
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
@@ -71,6 +83,7 @@ function ensureSession(sessionId) {
       id: sessionId,
       messages: [],
       unreadForAdmin: 0,
+      firstEmailSent: false,
       auth: null
     };
   }
@@ -121,10 +134,14 @@ io.on('connection', (socket) => {
 
     if (sender === 'user') {
       s.unreadForAdmin += 1;
-      await notifyAdminEmail(
-        `Maya Live Chat — New message from ${sessionId}`,
-        `<p><strong>User:</strong> ${sessionId}</p><p><strong>Message:</strong> ${msg.text || '[Attachment]'}</p><p><strong>Time:</strong> ${msg.time}</p>`
-      );
+      // Send admin email ONLY on the first message of the chat session
+      if (!s.firstEmailSent) {
+        s.firstEmailSent = true;
+        await notifyAdminEmail(
+          `Maya Live Chat — First message from ${sessionId}`,
+          `<p><strong>User:</strong> ${sessionId}</p><p><strong>First Message:</strong> ${msg.text || '[Attachment]'}</p><p><strong>Time:</strong> ${msg.time}</p>`
+        );
+      }
     }
 
     io.to(sessionId).emit('new_message', { sessionId, message: msg });

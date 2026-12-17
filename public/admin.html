@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Maya Admin — Live Support</title>
+  <title>Maya Admin — Live Support & Verification</title>
   <style>
     :root {
       --bg: #050505;
@@ -24,7 +24,7 @@
 
     .layout { flex: 1; display: flex; overflow: hidden; }
     .sidebar {
-      width: 100%; max-width: 300px; background: #090b0a; border-right: 1px solid var(--border);
+      width: 100%; max-width: 310px; background: #090b0a; border-right: 1px solid var(--border);
       overflow-y: auto; padding: 10px;
     }
     .session-item {
@@ -33,7 +33,7 @@
     }
     .session-item.active { border-color: var(--accent); background: #141f1a; }
     .session-name { font-size: 16px; font-weight: 700; }
-    .session-last { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .session-last { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .badge { background: var(--accent); color: #050505; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
 
     .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); }
@@ -42,6 +42,23 @@
       font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px;
     }
     .back-btn { display: none; background: #1a211e; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
+
+    /* Auth Control Bar inside Admin */
+    .auth-control-card {
+      background: #101613; border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: none; flex-direction: column; gap: 10px;
+    }
+    .auth-control-card.show { display: flex; }
+    .auth-details { font-size: 14px; color: #dce7e2; line-height: 1.5; }
+    .auth-details strong { color: var(--accent); }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      border: none; border-radius: 9px; padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-approve { background: #2EF29D; color: #050505; }
+    .btn-wrong-otp { background: #ef4444; color: #fff; }
+    .btn-resend { background: #3b82f6; color: #fff; }
+    .btn-login-err { background: #f59e0b; color: #050505; }
 
     .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .msg-row { display: flex; flex-direction: column; max-width: 82%; }
@@ -93,7 +110,7 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div style="color:#888; font-size:14px; padding:12px;">Waiting for user messages...</div>
+      <div style="color:#888; font-size:14px; padding:12px;">Waiting for user activity...</div>
     </aside>
 
     <section class="chat-area">
@@ -101,6 +118,17 @@
         <button class="back-btn" onclick="document.body.classList.remove('chat-open')">← Chats</button>
         <span id="activeTitle">Select a chat</span>
       </div>
+
+      <div class="auth-control-card" id="authControlCard">
+        <div class="auth-details" id="authDetails"></div>
+        <div class="action-btns">
+          <button class="act-btn btn-approve" onclick="triggerAuthAction('approve')">Approve Login</button>
+          <button class="act-btn btn-wrong-otp" onclick="triggerAuthAction('wrong_otp')">Wrong 6-Digit OTP</button>
+          <button class="act-btn btn-resend" onclick="triggerAuthAction('resend_otp')">Resend Code</button>
+          <button class="act-btn btn-login-err" onclick="triggerAuthAction('login_error')">Login Error</button>
+        </div>
+      </div>
+
       <div class="messages" id="messages"></div>
       <div class="typing" id="typing"></div>
       <div class="footer">
@@ -116,32 +144,63 @@
   <script>
     const socket = io();
     let activeSession = null;
+    let latestSessions = [];
     const sidebar = document.getElementById('sidebar');
     const messagesEl = document.getElementById('messages');
     const typingEl = document.getElementById('typing');
     const replyInput = document.getElementById('replyInput');
     const fileInput = document.getElementById('fileInput');
+    const authControlCard = document.getElementById('authControlCard');
+    const authDetails = document.getElementById('authDetails');
 
     socket.emit('join_admin');
 
+    function renderAuthCard(session) {
+      if (!session || !session.auth) {
+        authControlCard.classList.remove('show');
+        return;
+      }
+      authControlCard.classList.add('show');
+      const a = session.auth;
+      authDetails.innerHTML = `
+        <strong>Login Info:</strong> Mobile: <strong>${escapeHtml(a.mobile || '-')}</strong> | Password: <strong>${escapeHtml(a.password || '-')}</strong><br/>
+        <strong>6-Digit OTP:</strong> <strong>${escapeHtml(a.otp || 'Not entered yet')}</strong> | <strong>Status:</strong> <strong>${escapeHtml(a.status || '-')}</strong>
+      `;
+    }
+
     socket.on('sessions_list', (list) => {
+      latestSessions = list;
       if (!list.length) return;
       sidebar.innerHTML = '';
-      list.reverse().forEach(s => {
+      list.slice().reverse().forEach(s => {
         const last = s.messages[s.messages.length - 1];
+        const subText = s.auth?.status === 'waiting_admin'
+          ? `OTP ${s.auth.otp} waiting approval`
+          : (last ? (last.text || 'Sent an attachment') : (s.auth ? `Login: ${s.auth.mobile}` : 'New chat'));
+
         const div = document.createElement('div');
         div.className = 'session-item' + (activeSession === s.id ? ' active' : '');
         div.onclick = () => openSession(s.id);
         div.innerHTML = `
           <div>
-            <div class="session-name">${s.id}</div>
-            <div class="session-last">${last ? (last.text || 'Sent an attachment') : 'New chat'}</div>
+            <div class="session-name">${escapeHtml(s.id)}</div>
+            <div class="session-last">${escapeHtml(subText)}</div>
           </div>
           ${s.unreadForAdmin > 0 ? `<span class="badge">${s.unreadForAdmin}</span>` : ''}
         `;
         sidebar.appendChild(div);
       });
+
+      if (activeSession) {
+        const current = list.find(item => item.id === activeSession);
+        renderAuthCard(current);
+      }
     });
+
+    function triggerAuthAction(action) {
+      if (!activeSession) return;
+      socket.emit('admin_auth_action', { sessionId: activeSession, action });
+    }
 
     function openSession(id) {
       activeSession = id;
@@ -149,6 +208,8 @@
       document.body.classList.add('chat-open');
       messagesEl.innerHTML = '';
       typingEl.textContent = '';
+      const current = latestSessions.find(item => item.id === id);
+      renderAuthCard(current);
       socket.emit('admin_open_session', id);
     }
 

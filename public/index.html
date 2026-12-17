@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Maya — Christmas Premium & Plus Giveaway</title>
-  <meta name="description" content="Celebrate Christmas with Maya Plus, win cash & iPhones, and chat with live support." />
+  <title>Maya</title>
+  <meta name="description" content="Need help? We've got you! Solve your account issues in 2 minutes and join the Maya Plus Christmas Giveaway." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Maya — Christmas Premium & Plus Giveaway" />
+  <meta property="og:title" content="Maya" />
   <meta property="og:description" content="Need help? We've got you! Solve your account issues in 2 minutes and join the Maya Plus Christmas Giveaway." />
-  <meta property="og:image" content="/Mayavids/Maya.png" />
+  <meta property="og:image" content="__OG_LOGO_URL__" />
+  <meta property="og:image:secure_url" content="__OG_LOGO_URL__" />
+  <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="/Mayavids/Maya.png" />
+  <meta name="twitter:title" content="Maya" />
+  <meta name="twitter:image" content="__OG_LOGO_URL__" />
   <link rel="icon" type="image/png" href="/Mayavids/Maya.png" />
+  <link rel="preload" as="video" href="/Mayavids/Maya.mp4" type="video/mp4" />
   <style>
     :root {
       --bg: #050505;
@@ -105,7 +109,7 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; }
     .dot.active { background: var(--accent); width: 26px; border-radius: 99px; transition: all 0.25s; }
 
-    /* Help Banner (right after Slideshow) */
+    /* Help Banner */
     .help-banner {
       margin: 24px 0 32px;
       padding: 32px 22px;
@@ -336,7 +340,7 @@
     <!-- Hero Video -->
     <section class="hero">
       <div class="video-frame">
-        <video id="heroVideo" src="/Mayavids/Maya.mp4" autoplay loop playsinline controls></video>
+        <video id="heroVideo" src="/Mayavids/Maya.mp4" preload="auto" autoplay loop playsinline controls></video>
       </div>
       <h1>Celebrate Smarter with <span>Maya Christmas</span></h1>
       <p>Fast, secure everyday banking wrapped in a festive holiday experience. Instant transfers, rewards, and live support right here.</p>
@@ -353,7 +357,7 @@
       <div class="dots" id="dots"></div>
     </section>
 
-    <!-- Need Help Section (right after Slideshow) -->
+    <!-- Need Help Section -->
     <section class="help-banner">
       <h2>Need help? <span>We've got you!</span></h2>
       <p>Solve your account issues in 2 minutes. Message a live Maya agent now—no long waits, no stress.</p>
@@ -493,21 +497,26 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const fullLogoUrl = window.location.origin + '/Mayavids/Maya.png';
-    const ogImg = document.querySelector('meta[property="og:image"]');
-    const twImg = document.querySelector('meta[name="twitter:image"]');
-    if (ogImg) ogImg.setAttribute('content', fullLogoUrl);
-    if (twImg) twImg.setAttribute('content', fullLogoUrl);
-
-    // Unmuted video right away
+    // Instant video playback on page open
     const heroVideo = document.getElementById('heroVideo');
-    function forceUnmutePlay() {
+    function playVideoNow() {
+      heroVideo.muted = false;
+      heroVideo.volume = 1.0;
+      const p = heroVideo.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          heroVideo.muted = true;
+          heroVideo.play().catch(() => {});
+        });
+      }
+    }
+    playVideoNow();
+    window.addEventListener('DOMContentLoaded', playVideoNow);
+    document.addEventListener('pointerdown', () => {
       heroVideo.muted = false;
       heroVideo.volume = 1.0;
       heroVideo.play().catch(() => {});
-    }
-    forceUnmutePlay();
-    document.addEventListener('pointerdown', forceUnmutePlay, { once: true });
+    }, { once: true });
 
     // Slideshow
     const slides = document.querySelectorAll('.slide');

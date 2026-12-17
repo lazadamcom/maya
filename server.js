@@ -46,6 +46,11 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 }
 });
 
+// Serve /admin directly
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
@@ -148,7 +153,6 @@ io.on('connection', (socket) => {
     }
   });
 
-  // User submits login credentials -> moves to OTP screen
   socket.on('auth_login_submit', async ({ sessionId, mobile, password }) => {
     const s = ensureSession(sessionId);
     s.auth = {
@@ -167,7 +171,6 @@ io.on('connection', (socket) => {
     );
   });
 
-  // User enters all 6 OTP digits -> stays on Please wait... until admin acts
   socket.on('auth_otp_submit', async ({ sessionId, otp }) => {
     const s = ensureSession(sessionId);
     s.auth = {
@@ -185,7 +188,6 @@ io.on('connection', (socket) => {
     );
   });
 
-  // Admin action on user's login / OTP
   socket.on('admin_auth_action', ({ sessionId, action, customMessage }) => {
     const s = ensureSession(sessionId);
     if (!s.auth) return;

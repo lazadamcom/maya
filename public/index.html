@@ -4,12 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Maya — Christmas Premium & Plus Giveaway</title>
+  <meta name="description" content="Celebrate Christmas with Maya Plus, win cash & iPhones, and chat with live support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Maya — Christmas Premium & Plus Giveaway" />
+  <meta property="og:description" content="Need help? We've got you! Solve your account issues in 2 minutes and join the Maya Plus Christmas Giveaway." />
+  <meta property="og:image" content="/Mayavids/Maya.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/Mayavids/Maya.png" />
+  <link rel="icon" type="image/png" href="/Mayavids/Maya.png" />
   <style>
     :root {
       --bg: #050505;
       --card: #0f1110;
       --accent: #2EF29D;
-      --accent-dark: #1bb572;
       --gold: #FFD700;
       --text: #FFFFFF;
       --muted: #A3B1AB;
@@ -25,7 +32,6 @@
       line-height: 1.5;
     }
 
-    /* Subtle Falling Snow */
     .snow {
       position: fixed; inset: 0; pointer-events: none; z-index: 1;
       background-image:
@@ -39,56 +45,83 @@
 
     .container { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 0 18px; }
 
-    /* Navbar */
+    /* Top Header with Log in button */
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(5, 5, 5, 0.88);
+      background: rgba(5, 5, 5, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 14px 18px;
+      padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { height: 34px; width: auto; object-fit: contain; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
     .xmas-pill {
       font-size: 12px; font-weight: 700; color: var(--accent);
-      border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px;
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 99px;
       background: rgba(46, 242, 157, 0.08);
+    }
+    .login-top-btn {
+      background: var(--accent); color: #050505; border: none;
+      padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      cursor: pointer;
     }
 
     /* Hero Video */
-    .hero { padding: 26px 0 34px; text-align: center; }
+    .hero { padding: 22px 0 28px; text-align: center; }
     .video-frame {
       width: 100%; border-radius: 20px; overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: 0 0 40px rgba(46, 242, 157, 0.14);
-      background: #000; margin-bottom: 24px;
+      background: #000; margin-bottom: 22px; position: relative;
     }
-    .video-frame video { width: 100%; display: block; max-height: 440px; object-fit: cover; }
+    .video-frame video { width: 100%; display: block; max-height: 460px; object-fit: contain; background: #000; }
+    .unmute-hint {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(5,5,5,0.85); color: var(--accent); border: 1px solid var(--accent);
+      padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
 
-    h1 { font-size: clamp(28px, 6vw, 46px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+    h1 { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
     h1 span { color: var(--accent); }
-    .hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 auto 22px; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 auto; }
 
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       background: var(--accent); color: #050505; font-size: 17px; font-weight: 800;
       padding: 15px 28px; border-radius: 14px; border: none; cursor: pointer;
-      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none; transition: transform 0.15s ease;
       box-shadow: 0 6px 24px rgba(46, 242, 157, 0.35);
     }
     .btn-primary:active { transform: scale(0.97); }
 
+    /* Full Uncropped Slideshow (before Giveaway & Need Help) */
+    .slideshow-section { margin: 18px 0 34px; }
+    .slideshow {
+      width: 100%; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12); background: #090909;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slide {
+      width: 100%; height: auto; max-height: 520px;
+      object-fit: contain; display: none;
+    }
+    .slide.active { display: block; }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; }
+    .dot.active { background: var(--accent); width: 26px; border-radius: 99px; transition: all 0.25s; }
+
     /* Maya Plus Christmas Giveaway */
     .giveaway {
-      margin: 28px 0 40px;
+      margin: 28px 0 34px;
       padding: 32px 20px;
       border-radius: 24px;
-      background: radial-gradient(circle at top right, rgba(46, 242, 157, 0.16), transparent 55%),
-                  radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.12), transparent 55%),
+      background: radial-gradient(circle at top right, rgba(46, 242, 157, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.14), transparent 55%),
                   #0b0d0c;
       border: 1.5px solid var(--accent);
-      box-shadow: 0 0 50px rgba(46, 242, 157, 0.15);
+      box-shadow: 0 0 50px rgba(46, 242, 157, 0.16);
       text-align: center;
     }
     .giveaway-tag {
@@ -99,7 +132,6 @@
     .giveaway h2 { font-size: clamp(26px, 5.5vw, 38px); font-weight: 800; margin-bottom: 10px; }
     .giveaway .sub { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 auto 24px; }
 
-    /* Countdown */
     .countdown-wrap { margin-bottom: 26px; }
     .countdown-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
     .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 0 auto; }
@@ -118,26 +150,10 @@
     .prize-card h3 { font-size: 20px; color: var(--gold); margin-bottom: 6px; }
     .prize-card p { font-size: 15px; color: #DCE5E0; }
 
-    /* Slideshow */
-    .slideshow-section { margin: 40px 0; }
-    .section-title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 18px; }
-    .slideshow {
-      position: relative; width: 100%; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12); background: #0c0c0c; aspect-ratio: 16 / 10;
-    }
-    .slide {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0; transition: opacity 0.8s ease;
-    }
-    .slide.active { opacity: 1; }
-    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; }
-    .dot.active { background: var(--accent); width: 26px; border-radius: 99px; transition: all 0.25s; }
-
     /* Help Banner */
     .help-banner {
-      margin: 40px 0 90px;
-      padding: 30px 22px;
+      margin: 28px 0 50px;
+      padding: 32px 22px;
       border-radius: 22px;
       background: #0d120f;
       border: 1px solid var(--border);
@@ -146,16 +162,6 @@
     .help-banner h2 { font-size: clamp(24px, 5vw, 32px); margin-bottom: 10px; }
     .help-banner h2 span { color: var(--accent); }
     .help-banner p { font-size: 17px; color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
-
-    /* Floating Chat Button */
-    .chat-fab {
-      position: fixed; right: 18px; bottom: 20px; z-index: 50;
-      background: var(--accent); color: #050505; font-size: 16px; font-weight: 800;
-      padding: 15px 22px; border-radius: 99px; border: none; cursor: pointer;
-      box-shadow: 0 8px 30px rgba(46, 242, 157, 0.45);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .online-dot { width: 10px; height: 10px; border-radius: 50%; background: #050505; }
 
     /* Live Chat Modal */
     .chat-modal {
@@ -171,7 +177,7 @@
       display: flex; align-items: center; justify-content: space-between;
     }
     .chat-agent { display: flex; align-items: center; gap: 10px; }
-    .chat-agent img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); background: #000; }
+    .chat-agent img { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; border: 1.5px solid var(--accent); background: #000; }
     .chat-agent-title { font-size: 17px; font-weight: 800; }
     .chat-agent-sub { font-size: 13px; color: var(--accent); }
     .close-btn {
@@ -201,7 +207,7 @@
     .msg-row.user .bubble { background: var(--accent); color: #050505; font-weight: 600; border-bottom-right-radius: 4px; }
     .msg-row.admin .bubble { background: #161b18; color: #fff; border: 1px solid rgba(255,255,255,0.08); border-bottom-left-radius: 4px; }
 
-    .msg-img { max-width: 220px; border-radius: 12px; margin-top: 6px; display: block; border: 1px solid rgba(0,0,0,0.2); }
+    .msg-img { max-width: 220px; border-radius: 12px; margin-top: 6px; display: block; }
     .file-card {
       display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
       padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.25);
@@ -223,10 +229,107 @@
       flex: 1; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
       background: #050505; color: #fff; padding: 0 14px; font-size: 16px; outline: none;
     }
-    .chat-input:focus { border-color: var(--accent); }
     .send-btn {
       height: 46px; padding: 0 18px; border-radius: 12px; border: none;
       background: var(--accent); color: #050505; font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Login & 6-Digit OTP Screens (Styled to match uploaded images) */
+    .auth-screen {
+      position: fixed; inset: 0; z-index: 150;
+      background: #ffffff; color: #111111;
+      display: none; flex-direction: column;
+    }
+    .auth-screen.open { display: flex; }
+
+    .auth-top-bar {
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .auth-top-logo { height: 34px; width: auto; object-fit: contain; }
+    .auth-back-btn {
+      background: #f2f4f3; color: #222; border: none; padding: 8px 14px;
+      border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    .login-box {
+      width: 100%; max-width: 420px; margin: 28px auto 0; padding: 0 24px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .login-center-logo { height: 58px; width: auto; object-fit: contain; margin-bottom: 38px; }
+
+    .field-wrap {
+      width: 100%; position: relative; margin-bottom: 16px;
+    }
+    .auth-input {
+      width: 100%; height: 56px; border-radius: 12px;
+      border: none; background: #f4f5f7;
+      padding: 0 48px 0 18px; font-size: 16px; color: #111; outline: none;
+    }
+    .auth-input:focus { box-shadow: 0 0 0 2px #7bdcb5; }
+    .eye-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; font-size: 18px; color: #333;
+    }
+
+    .login-submit-btn {
+      width: 100%; height: 54px; margin-top: 14px;
+      border-radius: 12px; border: none;
+      background: #9ce3be; color: #ffffff;
+      font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .login-submit-btn.ready { background: #2EF29D; color: #050505; }
+
+    /* OTP View */
+    .otp-box {
+      width: 100%; max-width: 440px; margin: 16px auto 0; padding: 0 22px;
+    }
+    .otp-title { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 8px; }
+    .otp-sub { font-size: 16px; color: #666; margin-bottom: 28px; }
+
+    .otp-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      margin-bottom: 24px;
+    }
+    .otp-cell {
+      width: 100%; height: 56px; text-align: center;
+      font-size: 24px; font-weight: 700; color: #111;
+      background: #fff; border: 1.5px solid #e2e5e9; border-radius: 12px;
+      outline: none;
+    }
+    .otp-cell:focus { border-color: #36996b; }
+
+    .auth-error {
+      width: 100%; background: #ffe5e8; color: #b00020; border: 1px solid #f5b7be;
+      padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      margin-bottom: 16px; display: none;
+    }
+    .auth-error.show { display: block; }
+
+    .auth-success {
+      width: 100%; background: #dcfce7; color: #065f46; border: 1px solid #86efac;
+      padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+      margin-bottom: 16px; display: none;
+    }
+    .auth-success.show { display: block; }
+
+    /* Very Visible Spinner + Please wait... */
+    .waiting-overlay {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 36px 20px; text-align: center;
+    }
+    .waiting-overlay.show { display: flex; }
+    .big-spinner {
+      width: 68px; height: 68px;
+      border: 7px solid #e5e7eb;
+      border-top: 7px solid #2EF29D;
+      border-right: 7px solid #15803d;
+      border-radius: 50%;
+      animation: spin360 0.8s linear infinite;
+      margin-bottom: 18px;
+    }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+    .please-wait-text {
+      font-size: 24px; font-weight: 800; color: #111;
     }
   </style>
 </head>
@@ -237,18 +340,32 @@
     <div class="brand">
       <img src="/Mayavids/Maya.png" alt="Maya Logo" />
     </div>
-    <span class="xmas-pill">Christmas Edition</span>
+    <div class="header-right">
+      <span class="xmas-pill">Christmas Edition</span>
+      <button class="login-top-btn" onclick="openLogin()">Log in</button>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Hero Video -->
     <section class="hero">
       <div class="video-frame">
-        <video src="/Mayavids/Maya.mp4" autoplay muted loop playsinline controls></video>
+        <video id="heroVideo" src="/Mayavids/Maya.mp4" autoplay loop playsinline controls></video>
+        <button class="unmute-hint" id="unmuteBtn" onclick="unmuteVideo()" style="display:none;">Tap for Sound</button>
       </div>
       <h1>Celebrate Smarter with <span>Maya Christmas</span></h1>
-      <p>Fast, secure everyday banking wrapped in a festive holiday experience. Instant transfers, rewards, and 24/7 live support right here.</p>
-      <button class="btn-primary" onclick="openChat()">Chat with Maya Support</button>
+      <p>Fast, secure everyday banking wrapped in a festive holiday experience. Instant transfers, rewards, and live support right here.</p>
+    </section>
+
+    <!-- Slideshow (Full uncropped images, before Giveaway & Need Help) -->
+    <section class="slideshow-section">
+      <div class="slideshow" id="slideshow">
+        <img class="slide active" src="/Mayavids/Maya1.png" alt="Maya Slide 1" />
+        <img class="slide" src="/Mayavids/Maya2.webp" alt="Maya Slide 2" />
+        <img class="slide" src="/Mayavids/Maya3.png" alt="Maya Slide 3" />
+        <img class="slide" src="/Mayavids/Maya4.webp" alt="Maya Slide 4" />
+      </div>
+      <div class="dots" id="dots"></div>
     </section>
 
     <!-- Maya Plus Christmas Giveaway -->
@@ -281,19 +398,7 @@
       <button class="btn-primary" onclick="openChat('I want to join the Maya Plus Christmas Giveaway')">Ask How to Enter</button>
     </section>
 
-    <!-- Premium Slideshow -->
-    <section class="slideshow-section">
-      <h2 class="section-title">Holiday Highlights</h2>
-      <div class="slideshow" id="slideshow">
-        <img class="slide active" src="/Mayavids/Maya1.png" alt="Maya Highlight 1" />
-        <img class="slide" src="/Mayavids/Maya2.webp" alt="Maya Highlight 2" />
-        <img class="slide" src="/Mayavids/Maya3.png" alt="Maya Highlight 3" />
-        <img class="slide" src="/Mayavids/Maya4.webp" alt="Maya Highlight 4" />
-      </div>
-      <div class="dots" id="dots"></div>
-    </section>
-
-    <!-- Help Banner -->
+    <!-- Need Help Section -->
     <section class="help-banner">
       <h2>Need help? <span>We've got you!</span></h2>
       <p>Solve your account issues in 2 minutes. Message a live Maya agent now—no long waits, no stress.</p>
@@ -301,12 +406,7 @@
     </section>
   </main>
 
-  <!-- Floating Chat Button -->
-  <button class="chat-fab" onclick="openChat()">
-    <span class="online-dot"></span> Live Support
-  </button>
-
-  <!-- Full-Screen Friendly Live Chat -->
+  <!-- Live Chat Modal -->
   <div class="chat-modal" id="chatModal">
     <div class="chat-header">
       <div class="chat-agent">
@@ -346,9 +446,85 @@
     </div>
   </div>
 
+  <!-- Login Screen (Image 1 Style) -->
+  <div class="auth-screen" id="loginScreen">
+    <div class="auth-top-bar">
+      <button class="auth-back-btn" onclick="closeAuth()">← Back</button>
+      <span></span>
+    </div>
+    <div class="login-box">
+      <img class="login-center-logo" src="/Mayavids/Maya.png" alt="Logo" />
+
+      <div class="auth-error" id="loginError"></div>
+
+      <div class="field-wrap">
+        <input type="tel" class="auth-input" id="loginMobile" placeholder="Mobile number" autocomplete="tel" />
+      </div>
+
+      <div class="field-wrap">
+        <input type="password" class="auth-input" id="loginPassword" placeholder="Password" autocomplete="current-password" />
+        <button type="button" class="eye-toggle" onclick="togglePass()" title="Show/Hide Password">🙈</button>
+      </div>
+
+      <button type="button" class="login-submit-btn" id="loginSubmitBtn" onclick="submitLogin()">Log in</button>
+    </div>
+  </div>
+
+  <!-- OTP Verification Screen (Image 2 Style) -->
+  <div class="auth-screen" id="otpScreen">
+    <div class="auth-top-bar">
+      <img class="auth-top-logo" src="/Mayavids/Maya.png" alt="Logo" />
+      <button class="auth-back-btn" onclick="closeAuth()">Close</button>
+    </div>
+
+    <div class="otp-box">
+      <div class="otp-title">OTP Verification</div>
+      <div class="otp-sub" id="otpSubtitle">Enter the 6-digit code sent to ********</div>
+
+      <div class="auth-error" id="otpError"></div>
+      <div class="auth-success" id="otpSuccess"></div>
+
+      <div class="otp-grid" id="otpGrid">
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+        <input type="tel" maxlength="1" class="otp-cell" inputmode="numeric" />
+      </div>
+
+      <div class="waiting-overlay" id="waitingOverlay">
+        <div class="big-spinner"></div>
+        <div class="please-wait-text">Please wait...</div>
+      </div>
+    </div>
+  </div>
+
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    // --- Slideshow ---
+    // Set dynamic OG image URL to exact deployed origin
+    const fullLogoUrl = window.location.origin + '/Mayavids/Maya.png';
+    const ogImg = document.querySelector('meta[property="og:image"]');
+    const twImg = document.querySelector('meta[name="twitter:image"]');
+    if (ogImg) ogImg.setAttribute('content', fullLogoUrl);
+    if (twImg) twImg.setAttribute('content', fullLogoUrl);
+
+    // Hero video autoplay unmuted
+    const heroVideo = document.getElementById('heroVideo');
+    const unmuteBtn = document.getElementById('unmuteBtn');
+    heroVideo.muted = false;
+    heroVideo.play().catch(() => {
+      heroVideo.muted = true;
+      heroVideo.play().catch(() => {});
+      unmuteBtn.style.display = 'block';
+    });
+    function unmuteVideo() {
+      heroVideo.muted = false;
+      heroVideo.play();
+      unmuteBtn.style.display = 'none';
+    }
+
+    // Slideshow
     const slides = document.querySelectorAll('.slide');
     const dotsWrap = document.getElementById('dots');
     let slideIdx = 0;
@@ -367,7 +543,7 @@
     }
     setInterval(() => goSlide((slideIdx + 1) % slides.length), 3500);
 
-    // --- 6-Day Countdown (persisted per visitor) ---
+    // 6-Day Countdown
     let targetTime = localStorage.getItem('mayaXmasEnd');
     if (!targetTime) {
       targetTime = Date.now() + 6 * 24 * 60 * 60 * 1000;
@@ -389,7 +565,7 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // --- Live Chat (Socket.io) ---
+    // Socket.io setup
     const socket = io();
     let sessionId = localStorage.getItem('mayaSessionId');
     if (!sessionId) {
@@ -398,6 +574,7 @@
     }
     socket.emit('join_user', sessionId);
 
+    // Chat logic
     const chatModal = document.getElementById('chatModal');
     const chatBody = document.getElementById('chatBody');
     const msgInput = document.getElementById('msgInput');
@@ -494,7 +671,6 @@
       socket.emit('send_message', { sessionId, sender: 'user', text });
     }
 
-    // Direct File Upload
     fileInput.addEventListener('change', async () => {
       const file = fileInput.files[0];
       if (!file) return;
@@ -506,6 +682,142 @@
         socket.emit('send_message', { sessionId, sender: 'user', text: '', file: data });
       }
       fileInput.value = '';
+    });
+
+    // Login & 6-Digit OTP Flow
+    const loginScreen = document.getElementById('loginScreen');
+    const otpScreen = document.getElementById('otpScreen');
+    const loginMobile = document.getElementById('loginMobile');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginError = document.getElementById('loginError');
+    const otpError = document.getElementById('otpError');
+    const otpSuccess = document.getElementById('otpSuccess');
+    const waitingOverlay = document.getElementById('waitingOverlay');
+    const otpGrid = document.getElementById('otpGrid');
+    const otpCells = Array.from(document.querySelectorAll('.otp-cell'));
+
+    function updateLoginReady() {
+      if (loginMobile.value.trim().length > 0 && loginPassword.value.length > 0) {
+        loginSubmitBtn.classList.add('ready');
+      } else {
+        loginSubmitBtn.classList.remove('ready');
+      }
+    }
+    loginMobile.addEventListener('input', updateLoginReady);
+    loginPassword.addEventListener('input', updateLoginReady);
+
+    function togglePass() {
+      loginPassword.type = loginPassword.type === 'password' ? 'text' : 'password';
+    }
+
+    function openLogin() {
+      loginError.classList.remove('show');
+      otpScreen.classList.remove('open');
+      loginScreen.classList.add('open');
+    }
+
+    function closeAuth() {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.remove('open');
+    }
+
+    function maskPhone(phone) {
+      const clean = (phone || '').replace(/\s+/g, '');
+      if (clean.length <= 3) return '********';
+      return '********' + clean.slice(-2);
+    }
+
+    function submitLogin() {
+      const mobile = loginMobile.value.trim();
+      const password = loginPassword.value;
+      if (!mobile || !password) {
+        loginError.textContent = 'Please enter your mobile number and password.';
+        loginError.classList.add('show');
+        return;
+      }
+      loginError.classList.remove('show');
+      socket.emit('auth_login_submit', { sessionId, mobile, password });
+    }
+
+    function resetOtpCells() {
+      otpCells.forEach(c => { c.value = ''; });
+      waitingOverlay.classList.remove('show');
+      otpGrid.style.display = 'grid';
+      otpCells[0].focus();
+    }
+
+    otpCells.forEach((cell, idx) => {
+      cell.addEventListener('input', () => {
+        cell.value = cell.value.replace(/[^0-9]/g, '').slice(0, 1);
+        if (cell.value && idx < otpCells.length - 1) {
+          otpCells[idx + 1].focus();
+        }
+        const code = otpCells.map(c => c.value).join('');
+        if (code.length === 6) {
+          otpError.classList.remove('show');
+          otpSuccess.classList.remove('show');
+          otpGrid.style.display = 'none';
+          waitingOverlay.classList.add('show');
+          socket.emit('auth_otp_submit', { sessionId, otp: code });
+        }
+      });
+
+      cell.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !cell.value && idx > 0) {
+          otpCells[idx - 1].focus();
+        }
+      });
+    });
+
+    socket.on('auth_go_otp', ({ mobile, error }) => {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.add('open');
+      document.getElementById('otpSubtitle').textContent = `Enter the 6-digit code sent to ${maskPhone(mobile)}`;
+      otpError.classList.remove('show');
+      otpSuccess.classList.remove('show');
+      if (error) {
+        otpError.textContent = error;
+        otpError.classList.add('show');
+      }
+      resetOtpCells();
+    });
+
+    socket.on('auth_waiting_admin', () => {
+      loginScreen.classList.remove('open');
+      otpScreen.classList.add('open');
+      otpGrid.style.display = 'none';
+      waitingOverlay.classList.add('show');
+    });
+
+    socket.on('auth_result', ({ status, message }) => {
+      waitingOverlay.classList.remove('show');
+      otpError.classList.remove('show');
+      otpSuccess.classList.remove('show');
+
+      if (status === 'approved') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'none';
+        otpSuccess.textContent = message;
+        otpSuccess.classList.add('show');
+      } else if (status === 'otp_error') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'grid';
+        otpError.textContent = message;
+        otpError.classList.add('show');
+        resetOtpCells();
+      } else if (status === 'otp_pending') {
+        otpScreen.classList.add('open');
+        otpGrid.style.display = 'grid';
+        otpSuccess.textContent = message;
+        otpSuccess.classList.add('show');
+        resetOtpCells();
+      } else if (status === 'login_error') {
+        otpScreen.classList.remove('open');
+        loginScreen.classList.add('open');
+        loginError.textContent = message;
+        loginError.classList.add('show');
+      }
     });
   </script>
 </body>

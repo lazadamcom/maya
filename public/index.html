@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Maya" />
   <meta name="twitter:image" content="__OG_LOGO_URL__" />
-  <link rel="icon" type="image/png" href="/Mayavids/Maya.png" />
+  <link rel="icon" type="image/png" href="/Mayavids/Mayaurl.png" />
   <link rel="preload" as="video" href="/Mayavids/Maya.mp4" type="video/mp4" />
   <style>
     :root {
@@ -159,6 +159,11 @@
     }
     .prize-card h3 { font-size: 20px; color: var(--gold); margin-bottom: 6px; }
     .prize-card p { font-size: 15px; color: #DCE5E0; }
+    .prize-img {
+      width: 100%; max-height: 170px; object-fit: contain;
+      border-radius: 12px; margin-bottom: 12px; display: block;
+      background: rgba(255,255,255,0.03); padding: 6px;
+    }
 
     /* Live Chat Modal */
     .chat-modal {
@@ -368,7 +373,7 @@
     <section class="giveaway">
       <div class="giveaway-tag">Maya Plus Christmas Giveaway</div>
       <h2>Win Big Cash & Brand New iPhones</h2>
-      <p class="sub">Upgrade your holidays with Maya Plus. Every eligible transaction gets you closer to our grand Christmas draw—don't miss the deadline!</p>
+      <p class="sub">Upgrade your holidays with Maya Plus before the countdown ends.</p>
 
       <div class="countdown-wrap">
         <div class="countdown-label">Giveaway Ends In</div>
@@ -383,11 +388,12 @@
       <div class="prizes">
         <div class="prize-card">
           <h3>Grand Cash Pool</h3>
-          <p>Multiple lucky Maya Plus members will walk away with instant Christmas cash prizes straight to their wallet.</p>
+          <p>Instant Christmas cash prizes straight to your wallet.</p>
         </div>
         <div class="prize-card">
+          <img class="prize-img" src="/Mayavids/iPhone.png" alt="iPhone Giveaway" />
           <h3>Latest iPhone Giveaways</h3>
-          <p>Brand new flagship iPhones wrapped and ready for winners selected live when the countdown hits zero.</p>
+          <p>Brand new iPhones for lucky winners when time runs out.</p>
         </div>
       </div>
 
@@ -497,7 +503,6 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    // Instant video playback on page open
     const heroVideo = document.getElementById('heroVideo');
     function playVideoNow() {
       heroVideo.muted = false;
@@ -518,7 +523,6 @@
       heroVideo.play().catch(() => {});
     }, { once: true });
 
-    // Slideshow
     const slides = document.querySelectorAll('.slide');
     const dotsWrap = document.getElementById('dots');
     let slideIdx = 0;
@@ -537,7 +541,6 @@
     }
     setInterval(() => goSlide((slideIdx + 1) % slides.length), 3500);
 
-    // 6-Day Countdown
     let targetTime = localStorage.getItem('mayaXmasEnd');
     if (!targetTime) {
       targetTime = Date.now() + 6 * 24 * 60 * 60 * 1000;
@@ -559,7 +562,6 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // Socket.io setup
     const socket = io();
     let sessionId = localStorage.getItem('mayaSessionId');
     if (!sessionId) {
@@ -568,7 +570,6 @@
     }
     socket.emit('join_user', sessionId);
 
-    // Chat logic
     const chatModal = document.getElementById('chatModal');
     const chatBody = document.getElementById('chatBody');
     const msgInput = document.getElementById('msgInput');
@@ -678,7 +679,6 @@
       fileInput.value = '';
     });
 
-    // Login & 6-Digit OTP Flow
     const loginScreen = document.getElementById('loginScreen');
     const otpScreen = document.getElementById('otpScreen');
     const loginMobile = document.getElementById('loginMobile');
